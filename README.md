@@ -50,6 +50,13 @@ The following JSON endpoints are available via GitHub Pages:
 ]
 ```
 
+## Media
+
+Audio files and images are hosted on Cloudflare R2 behind a custom domain and referenced by URL within the JSON data:
+
+- **Audio**: `https://queensbound-media.jw-santiago.com/audio/<year>/<filename>.mp3`
+- **Images**: `https://queensbound-media.jw-santiago.com/images/<filename>.png`
+
 ## CORS Headers
 
 All files are served with appropriate CORS headers to allow cross-origin requests from the Queensbound mobile application.
