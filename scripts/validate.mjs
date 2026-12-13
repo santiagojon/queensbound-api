@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Validate subway JSON data invariants.
+// Validate subway and media JSON data invariants.
 // Exit non-zero if any error-severity violation is found.
 // Warnings print but do not affect the exit code.
 // Run from any directory: node scripts/validate.mjs
@@ -13,6 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const stops = JSON.parse(readFileSync(join(root, 'subway-stops.json'), 'utf8'));
 const artworks = JSON.parse(readFileSync(join(root, 'artworks.json'), 'utf8'));
 const s2s = JSON.parse(readFileSync(join(root, 'stops-to-stations.json'), 'utf8'));
+const audioTracks = JSON.parse(readFileSync(join(root, 'audio-tracks.json'), 'utf8'));
 
 // Lines whose violations are surfaced as warnings and do not affect the exit code.
 //
@@ -191,6 +192,25 @@ for (const entry of s2s) {
       `[global] stops-to-stations.json stopId="${entry.stopId}" ` +
         `("${entry.stationName}") does not resolve to any stop in subway-stops.json`,
     );
+  }
+}
+
+// Check 7: no top-level string value in the media files uses the r2.dev host.
+// Never allowlisted — the r2.dev URL is a rate-limited development endpoint.
+for (const [filename, records] of [
+  ['audio-tracks.json', audioTracks],
+  ['artworks.json', artworks],
+]) {
+  for (const item of records) {
+    for (const [key, value] of Object.entries(item)) {
+      if (typeof value === 'string' && value.includes('r2.dev')) {
+        record(
+          'error',
+          'global',
+          `[global] ${filename} id=${item.id} "${key}" uses the r2.dev host: ${value}`,
+        );
+      }
+    }
   }
 }
 
