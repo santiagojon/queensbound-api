@@ -57,6 +57,17 @@ Audio files and images are hosted on Cloudflare R2 behind a custom domain and re
 - **Audio**: `https://queensbound-media.jw-santiago.com/audio/<year>/<filename>.mp3`
 - **Images**: `https://queensbound-media.jw-santiago.com/images/<filename>.png`
 
+## Validation
+
+`scripts/validate.mjs` checks the data files: they parse, required fields are present, references between files resolve, and media URLs are well formed. It needs Node 22 and no dependencies.
+
+```
+node scripts/validate.mjs
+node scripts/validate.mjs --network
+```
+
+`--network` also sends one `HEAD` request per media URL and checks that it answers 200 with an audio or image content type. Both commands run in CI on pull requests and on pushes to `main`. Known broken records are listed in `DEFERRED` in the script with their ticket and print as warnings.
+
 ## CORS Headers
 
 All files are served with appropriate CORS headers to allow cross-origin requests from the Queensbound mobile application.
