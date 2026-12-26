@@ -15,7 +15,7 @@ const OLD_HOST = 'pub-b2e02568966e460ebfd99515d9298e80.r2.dev';
 const NEW_HOST = 'queensbound-media.jw-santiago.com';
 const OLD_AUDIO_URL = `https://${OLD_HOST}/audio/2020/probe.mp3`;
 const OLD_IMAGE_URL = `https://${OLD_HOST}/images/probe.png`;
-const OK_LINE = 'OK: 0 errors, 13 warning(s) on allowlisted lines.';
+const OK_LINE = 'OK: 0 errors, 12 warning(s) on allowlisted lines.';
 
 const readRepo = (name) => readFileSync(join(root, name), 'utf8');
 const onNewHost = (text) => text.split(OLD_HOST).join(NEW_HOST);
@@ -93,7 +93,7 @@ test('an r2.dev URL in an audio track "file" is one ERROR line naming file, id a
   assert.deepEqual(run.errorLines, [
     `  ERROR [global] audio-tracks.json id=2 "file" uses the r2.dev host: ${OLD_AUDIO_URL}`,
   ]);
-  assert.equal(run.lastLine, 'FAILED: 1 error(s), 13 warning(s).');
+  assert.equal(run.lastLine, 'FAILED: 1 error(s), 12 warning(s).');
   assert.equal(run.status, 1);
 });
 
@@ -107,7 +107,7 @@ test('an r2.dev URL in an artwork "artwork_url" is one ERROR line naming file, i
   assert.deepEqual(run.errorLines, [
     `  ERROR [global] artworks.json id=1 "artwork_url" uses the r2.dev host: ${OLD_IMAGE_URL}`,
   ]);
-  assert.equal(run.lastLine, 'FAILED: 1 error(s), 13 warning(s).');
+  assert.equal(run.lastLine, 'FAILED: 1 error(s), 12 warning(s).');
   assert.equal(run.status, 1);
 });
 
@@ -136,7 +136,7 @@ test('offending values in both files are reported one ERROR line each and counte
     `  ERROR [global] artworks.json id=1 "artwork_url" uses the r2.dev host: ${OLD_IMAGE_URL}`,
     `  ERROR [global] audio-tracks.json id=2 "file" uses the r2.dev host: ${OLD_AUDIO_URL}`,
   ]);
-  assert.equal(run.lastLine, 'FAILED: 2 error(s), 13 warning(s).');
+  assert.equal(run.lastLine, 'FAILED: 2 error(s), 12 warning(s).');
   assert.equal(run.status, 1);
 });
 
@@ -168,7 +168,7 @@ test('data still entirely on the old host fails with one error per r2.dev value 
 
   assert.equal(expected, 122);
   assert.equal(run.errorLines.length, 122);
-  assert.equal(run.lastLine, 'FAILED: 122 error(s), 13 warning(s).');
+  assert.equal(run.lastLine, 'FAILED: 122 error(s), 12 warning(s).');
   assert.equal(run.status, 1);
 });
 
@@ -229,7 +229,7 @@ test('multi-paragraph transcript prose mentioning r2.dev is one ERROR and FAILED
     run.errorLines[0].startsWith('  ERROR [global] audio-tracks.json id=2 "transcript" uses the r2.dev host: First stanza.'),
     true,
   );
-  assert.equal(run.lastLine, 'FAILED: 1 error(s), 13 warning(s).');
+  assert.equal(run.lastLine, 'FAILED: 1 error(s), 12 warning(s).');
   assert.equal(run.status, 1);
 });
 
@@ -248,6 +248,6 @@ test('in artworks.json a non-URL string key is reported while null, number and b
   assert.deepEqual(run.errorLines, [
     `  ERROR [global] artworks.json id=8 "caption" uses the r2.dev host: see ${OLD_HOST}`,
   ]);
-  assert.equal(run.lastLine, 'FAILED: 1 error(s), 13 warning(s).');
+  assert.equal(run.lastLine, 'FAILED: 1 error(s), 12 warning(s).');
   assert.equal(run.status, 1);
 });
