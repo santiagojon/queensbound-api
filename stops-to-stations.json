@@ -380,11 +380,6 @@
     "stationName": "Kew Gardens-Union Tpke"
   },
   {
-    "stopId": "79",
-    "stationId": "F07",
-    "stationName": "75 Av"
-  },
-  {
     "stopId": "80",
     "stationId": "G08",
     "stationName": "Forest Hills-71 Av"
@@ -583,11 +578,6 @@
     "stopId": "119",
     "stationId": "G24",
     "stationName": "21 St"
-  },
-  {
-    "stopId": "120",
-    "stationId": "721",
-    "stationName": "Vernon Blvd-Jackson Av"
   },
   {
     "stopId": "121",
