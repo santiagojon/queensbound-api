@@ -589,7 +589,7 @@
   },
   {
     "id": 32,
-    "name": "39 Av - W",
+    "name": "39 Av-Dutch Kills - W",
     "svg_name": "39 Av",
     "line_order": 6,
     "subway_lines": [
@@ -1096,7 +1096,7 @@
   },
   {
     "id": 61,
-    "name": "Metropolitan Av - M",
+    "name": "Middle Village-Metropolitan Av - M",
     "svg_name": "Metropolitan Av",
     "line_order": 1,
     "subway_lines": [
@@ -1114,9 +1114,9 @@
   },
   {
     "id": 62,
-    "name": "Forest Ave - M",
+    "name": "Forest Av - M",
     "svg_name": "Forest Ave",
-    "line_order": 4,
+    "line_order": 3,
     "subway_lines": [
       {
         "id": 5,
@@ -1154,7 +1154,7 @@
     "id": 64,
     "name": "Seneca Av - M",
     "svg_name": "Seneca Av",
-    "line_order": 3,
+    "line_order": 4,
     "subway_lines": [
       {
         "id": 5,
@@ -1228,7 +1228,7 @@
   },
   {
     "id": 68,
-    "name": "Sutphin Blvd-Archer Av - F",
+    "name": "Sutphin Blvd-Hillside Av - F",
     "svg_name": "Sutphin Blvd-Archer Av",
     "line_order": 8,
     "subway_lines": [
@@ -1458,24 +1458,6 @@
     "longitude": -73.831008,
     "is_underground": true,
     "stationId": "F06"
-  },
-  {
-    "id": 79,
-    "name": "75 Av - E",
-    "svg_name": "75 Av",
-    "line_order": 5,
-    "subway_lines": [
-      {
-        "id": 7,
-        "name": "E Line",
-        "color": "#0039a7"
-      }
-    ],
-    "artwork_ids": [],
-    "latitude": 40.718331,
-    "longitude": -73.837324,
-    "is_underground": true,
-    "stationId": "F07"
   },
   {
     "id": 80,
@@ -1911,7 +1893,7 @@
   },
   {
     "id": 103,
-    "name": "Ozone Park - A",
+    "name": "Ozone Park-Lefferts Blvd - A",
     "svg_name": "Ozone Park",
     "line_order": 1,
     "subway_lines": [
@@ -2221,24 +2203,6 @@
     "longitude": -73.949724,
     "is_underground": true,
     "stationId": "G24"
-  },
-  {
-    "id": 120,
-    "name": "Vernon Blvd-Jackson Av - G",
-    "svg_name": "Vernon Blvd-Jackson Av",
-    "line_order": 3,
-    "subway_lines": [
-      {
-        "id": 11,
-        "name": "G Line",
-        "color": "#6cbf46"
-      }
-    ],
-    "artwork_ids": [],
-    "latitude": 40.742626,
-    "longitude": -73.953581,
-    "is_underground": true,
-    "stationId": "721"
   },
   {
     "id": 121,

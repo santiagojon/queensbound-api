@@ -45,8 +45,7 @@ const ALLOWLIST = {
     reason: 'heuristic-inapplicable',
     comment:
       'Queens stops span two disjoint segments (line exits to Manhattan and re-enters). ' +
-      'A single monotonic geographic run is impossible. ' +
-      'Also has a real stop-order defect (Seneca Av / Forest Ave swap) deferred to a future run.',
+      'A single monotonic geographic run is impossible.',
   },
 };
 
